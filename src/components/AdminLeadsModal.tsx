@@ -861,7 +861,15 @@ export const AdminLeadsModal: React.FC<AdminLeadsModalProps> = ({ isOpen, onClos
           }),
         });
 
-        const data = await res.json();
+        const isJson = (res.headers.get('content-type') || '').includes('application/json');
+        const data = isJson
+          ? await res.json().catch(() => null)
+          : {
+              error:
+                res.status === 404
+                  ? 'Mail API not found (404). The backend server (server.ts) is not running on this deployment.'
+                  : `Server returned ${res.status} ${res.statusText || ''}`.trim(),
+            };
         if (res.ok && data?.results?.[0]) {
           const itemRes = data.results[0];
           accumulatedResults.push(itemRes);

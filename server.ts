@@ -1,9 +1,9 @@
+import 'dotenv/config';
 import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import nodemailer, { SendMailOptions } from 'nodemailer';
 import * as XLSX from 'xlsx';
-import { createServer as createViteServer } from 'vite';
 
 // In Node ESM mode, bind fs to SheetJS to avoid browser download fallback
 if (typeof XLSX.set_fs === 'function') {
@@ -17,7 +17,8 @@ app.use(express.json({ limit: '25mb' }));
 app.use(express.urlencoded({ limit: '25mb', extended: true }));
 
 // Server-side persistent storage paths
-const DATA_DIR = path.join(process.cwd(), 'data');
+// On Vercel the project folder is read-only; only /tmp is writable (and it is NOT persistent).
+const DATA_DIR = process.env.VERCEL ? path.join('/tmp', 'data') : path.join(process.cwd(), 'data');
 const EXCEL_FILE_PATH = path.join(DATA_DIR, 'andlay_leads.xlsx');
 const BACKUP_JSON_PATH = path.join(DATA_DIR, 'leads_backup.json');
 
@@ -997,6 +998,7 @@ app.get('/api/health', (req, res) => {
 // -----------------------------------------------------------------
 async function setupViteOrStatic() {
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
@@ -1045,20 +1047,26 @@ process.on('unhandledRejection', (reason, promise) => {
   console.error('[Server] Unhandled Rejection at:', promise, 'reason:', reason);
 });
 
-// Start listening immediately on port 3000
-const server = app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server listening on http://0.0.0.0:${PORT}`);
-  console.log(`Excel file initialized at ${EXCEL_FILE_PATH}`);
-});
+// On Vercel the app is exported and run as a serverless function (see api/index.ts);
+// Vercel serves the built frontend itself, so we only listen when running as a normal server.
+if (!process.env.VERCEL) {
+  // Start listening immediately on port 3000
+  const server = app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server listening on http://0.0.0.0:${PORT}`);
+    console.log(`Excel file initialized at ${EXCEL_FILE_PATH}`);
+  });
 
-server.on('error', (err: any) => {
-  if (err.code === 'EADDRINUSE') {
-    console.error(`Port ${PORT} is already in use.`);
-  } else {
-    console.error('Server listen error:', err);
-  }
-});
+  server.on('error', (err: any) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(`Port ${PORT} is already in use.`);
+    } else {
+      console.error('Server listen error:', err);
+    }
+  });
 
-setupViteOrStatic().catch((err) => {
-  console.error('Failed to setup Vite middleware:', err);
-});
+  setupViteOrStatic().catch((err) => {
+    console.error('Failed to setup Vite middleware:', err);
+  });
+}
+
+export default app;
