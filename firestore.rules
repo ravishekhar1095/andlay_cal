@@ -1,0 +1,73 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email == 'piyush.vishwakarma76@gmail.com'
+          || request.auth.token.email == 'aandlay@andlayestates.com'
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    // Lead Entity Validation
+    function isValidLead(data) {
+      return data.keys().hasAll(['name', 'phone', 'email', 'toolName', 'status', 'createdAt'])
+        && data.keys().hasOnly(['name', 'phone', 'email', 'toolName', 'summaryDetails', 'status', 'createdAt'])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 25
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 120
+        && data.email.matches('^[^@]+@[^@]+\\.[^@]+$')
+        && data.toolName is string && data.toolName.size() >= 1 && data.toolName.size() <= 100
+        && data.status in ['new', 'contacted', 'archived']
+        && data.createdAt == request.time
+        && (!('summaryDetails' in data) || data.summaryDetails is map);
+    }
+
+    // Leads Collection
+    match /leads/{leadId} {
+      // PII Protection: Read & list only accessible to verified administrators
+      allow get, list: if isAdmin();
+
+      // Prospective leads capture: Allows creation with strict validation and server timestamp
+      allow create: if isValidId(leadId)
+        && isValidLead(incoming())
+        && incoming().status == 'new';
+
+      // Updates strictly restricted to administrators for lead triage status
+      allow update: if isValidId(leadId)
+        && isAdmin()
+        && isValidLead(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+
+      // Deletion strictly restricted to administrators
+      allow delete: if isValidId(leadId) && isAdmin();
+    }
+  }
+}

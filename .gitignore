@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# customer lead data (PII)
+data/andlay_leads.xlsx
+data/leads_backup.json

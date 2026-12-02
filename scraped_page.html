@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>LTCG, Opportunity Cost & EMI Calculator for Property Buyers in India | Andlay Estates</title>
+    <link rel="shortcut icon" href="assets/images/favicon.webp" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="assets/style/main.css" rel="stylesheet">
+    <link href="assets/style/tools.css" rel="stylesheet">
+    <style>
+      body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      }
+    </style>
+  </head>
+  <body id="home">
+    <header class="header">
+      <nav class="navbar navbar-expand-lg navbar-default navbar-light bg-white fixed-top shadow-sm" id="header">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="index.html">
+          <img src="assets/images/aepl-logo.webp" alt="Andlay Estates Logo" class="ae-logo">
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="mr-auto"></div>
+            <ul class="navbar-nav mb-1 mb-lg-0">
+              <li class="nav-item">
+                <a href="index.html" class="nav-link active">Home</a>
+              </li>
+              <li class="nav-item">
+                <a href="luxury-apartments-in-gurgaon.html" class="nav-link js-scroll-trigger">Projects</a>
+              </li>
+              <li class="nav-item">
+                <a href="about-us.html" class="nav-link js-scroll-trigger">About Us</a>
+              </li>
+              <li class="nav-item">
+                <a href="blog.html" class="nav-link js-scroll-trigger">Blogs</a>
+              </li>
+              <li class="nav-item">
+                <a href="news-media.html" class="nav-link js-scroll-trigger">News & Media</a>
+              </li>
+              <li class="nav-item">
+                <a href="contact-us.html" class="nav-link js-scroll-trigger">Contact Us</a>
+              </li>
+              <li class="nav-item">
+                <a href="tel:9958156565" class="nav-link js-scroll-trigger nav-phone">
+                <i class="fa-solid fa-phone"></i> +91 99581 56565 </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="tax-planner">
+      <section id="location" class="planner-body">
+        <div class="container-fluid planner-container">
+          <ul class="nav nav-tabs planner-tabs" id="myTab" role="tablist">
+            <li class="nav-item">
+              <a class="nav-link active" data-toggle="tab" href="#ltgc"><i class="fa-solid fa-coins"></i> <span>Long Term Captial Gain</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="tab" href="#fv"><i class="fa-solid fa-arrow-trend-up"></i> <span>Investment Future Value</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="tab" href="#xirr"><i class="fa-solid fa-chart-line"></i> <span>XIRR</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="tab" href="#npv"><i class="fa-solid fa-chart-column"></i> <span>Net Present Value</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="tab" href="#emi"><i class="fa-solid fa-hand-holding-dollar"></i> <span>Equated Monthly Installment</span></a>
+            </li>
+          </ul>
+          <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="ltgc">
+              <div class="planner-hero" style="margin-bottom: 20px;">
+                <div class="container-fluid planner-container">
+                  <div class="row align-items-center">
+                    <div class="col-lg-12">
+                      <p class="eyebrow">Andlay Estates Advisory</p>
+                      <h1>Real Estate - Capital Gains Tax Planner</h1>
+                      <p class="hero-copy">Calculate and compare your Long Term Capital Gains tax under <strong>OLD vs NEW</strong> regimes, then plan the net amount you actually receive. </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row planner-grid">
+                <div class="col-xl-4 col-lg-5">
+                  <div class="advisory-card input-card">
+                    <div class="card-title-row">
+                      <span class="step-badge">A</span>
+                      <h2>Property & Transaction Details</h2>
+                    </div>
+                    <div class="form-grid">
+                      <div class="field-group">
+                        <label for="purchasePrice">Purchase Price (₹) <sup>*</sup>
+                        </label>
+                        <input type="number" id="purchasePrice" value="0" required min="0">
+                      </div>
+                      <div class="field-group">
+                        <label for="purchaseDate">Purchase Date <sup>*</sup>
+                        </label>
+                        <input type="date" name="purchaseDate" id="purchaseDate" required>
+                      </div>
+                      <div class="field-group">
+                        <label for="salePrice">Sale Price (₹) <sup>*</sup>
+                        </label>
+                        <input type="number" id="salePrice" value="0" required min="0">
+                      </div>
+                      <div class="field-group">
+                        <label for="saleDate">Sale Date <sup>*</sup>
+                        </label>
+                        <input type="date" name="saleDate" id="saleDate" required>
+                      </div>
+                      <!-- <div class="field-group field-wide">
+                        <label for="stampValue">Price of the property as per current Government Circle Rate (50C) (₹)</label>
+                        <input type="number" id="stampValue" value="0" min="0">
+                        </div> -->
+                      <div class="field-group field-wide">
+                        <label for="purchaseExpenses">Expenses at the time of Purchase (₹)<br><span style="font-size: small; font-weight: normal;">(Brokerage, Stamp Duty etc.)</span></label>
+                        <input type="number" id="purchaseExpenses" value="0" min="0">
+                      </div>
+                      <div class="field-group field-wide">
+                        <label for="saleExpenses">Expenses at the time of Sale (₹)<br><span style="font-size: small; font-weight: normal;">(Brokerage)</span></label>
+                        <input type="number" id="saleExpenses" value="0" min="0">
+                      </div>
+                    </div>
+                    <div class="subsection-heading">
+                      <h3>Improvements Cost <sup>(6)</sup></h3>
+                      <small>Add bills / invoices</small>
+                    </div>
+                    <div class="improvementsRow"></div>
+                    <button id="addImprovement" class="ghost-button" type="button">+ Add Improvement</button>
+                    <div class="form-grid" style="margin-top: 10px">
+                      <div class="field-group field-wide">
+                        <label for="annualIncome">Annual Income (₹)<br><span style="font-size: small; font-weight: normal;">(Surcharge on LTCG tax is based on your Annual Income)</span></label>
+                        <select id="annualIncome">
+                          <option value="0">Up to ₹50 Lakhs</option>
+                          <option value="10">Above ₹50 Lakhs up to ₹1 Crore</option>
+                          <option value="15">Above ₹1 Crore up to ₹2 Crores</option>
+                          <option value="15">Above ₹2 Crore up to ₹5 Crores</option>
+                          <option value="15">Above ₹5 Crores</option>
+                        </select>
+                      </div>
+                    </div>
+                    <button id="#" class="primary-button calculateLTGC" type="button">
+                    <i class="fa-solid fa-calculator"></i> Calculate Tax </button>
+                    <hr>
+                    <div class="card-title-row">
+                      <span class="step-badge">D</span>
+                      <h2>Investment - Save Tax<br/><span style="font-size: small; font-weight: normal;">(Exemptions & Deductions)</span></h2>
+                    </div>
+                    <div class="form-grid">
+                      <div class="field-group">
+                        <label for="sec54">
+                          New Property (₹)
+                        </label>
+                        <input type="number" id="sec54" value="0" min="0" max="100000000">
+                      </div>
+                      <div class="field-group">
+                        <label for="sec54ec">
+                          Bonds (₹)
+                        </label>
+                        <input type="number" id="sec54ec" value="0" min="0" max="5000000">
+                      </div>
+                    </div>
+                    <button id="#" class="primary-button calculateLTGC" type="button">
+                    <i class="fa-solid fa-calculator"></i> Recalculate Tax </button>
+                    <p class="fine-print">Indexation is only available for property purchased before 23 July 2024. Property purchased before FY 2001-02 uses FY 2001-02 as base year.</p>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-7">
+                  <div class="advisory-card results-card">
+                    <div class="card-title-row">
+                      <span class="step-badge">B</span>
+                      <h2>Results Dashboard</h2>
+                    </div>
+                    <div class="micro-kpis">
+                      <div>
+                        <span>
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </span>
+                        <small>LTCG (Old Regime)</small>
+                        <strong id="micro-ltcg-old">NIL</strong>
+                      </div>
+                      <div>
+                        <span>
+                        <i class="fa-solid fa-file-circle-check"></i>
+                        </span>
+                        <small>LTCG (New Regime)</small>
+                        <strong id="micro-ltcg-new">NIL</strong>
+                      </div>
+                      <div>
+                        <span>
+                        <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <small>Holding Period</small>
+                        <strong id="micro-holding-period">NIL</strong>
+                      </div>
+                      <!-- <div>
+                        <span>
+                          <i class="fa-solid fa-percent"></i>
+                        </span>
+                        <small>Effective Tax Rate</small>
+                        <strong id="micro-effective-rate">NIL</strong>
+                        </div> -->
+                    </div>
+                    <div class="regime-comparison">
+                      <div class="regime-block">
+                        <small>Old Tax Regime</small>
+                        <small>(With Indexation)</small>
+                        <span>Total Tax Payable</span>
+                        <strong id="summary-old-tax">NIL</strong>
+                      </div>
+                      <div class="regime-block">
+                        <small>New Tax Regime</small>
+                        <small>(Without Indexation)</small>
+                        <span>Total Tax Payable</span>
+                        <strong id="summary-new-tax">NIL</strong>
+                      </div>
+                      <div class="regime-block regime-save">
+                        <small id="summary-saving-label">Tax Saved</small>
+                        <small>&nbsp;</small>
+                        <span>&nbsp;</span>
+                        <strong id="summary-tax-saved">NIL</strong>
+                        <span id="summary-saving-percent">Awaiting calculation</span>
+                      </div>
+                    </div>
+                    <div class="card-title-row">
+                      <span class="step-badge">C</span>
+                      <h2>Detailed Calculations</h2>
+                    </div>
+                    <div class="row compact-panels">
+                      <div class="col-lg-6">
+                        <div class="mini-panel">
+                          <h3>Breakdown - OLD Regime</h3>
+                          <div class="statement-row">
+                            <span>Sale Price</span>
+                            <strong id="break-sale-price">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>(-) Indexed Purchase Price</span>
+                            <strong id="break-index-cost">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>(-) Indexed Purchase Expenses</span>
+                            <strong id="break-index-purchase-expenses">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>(-) Indexed Improvement Cost</span>
+                            <strong id="break-index-improvement">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>(-) Sale Expenses</span>
+                            <strong id="break-expenses">NIL</strong>
+                          </div>
+                          <div class="statement-row highlight-line">
+                            <span>Long Term Capital Gain</span>
+                            <strong id="break-cg-20-amount">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>(-) Savings</span>
+                            <strong id="break-savings">NIL</strong>
+                          </div>
+                          <div class="statement-row highlight-line">
+                            <span>Taxable LTCG Amount</span>
+                            <strong id="break-taxable-20-amount">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>Tax</span>
+                            <strong id="break-cg-20-tax">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>Surcharge <span id="break-surcharge-rate-20"></span></span>
+                            <strong id="break-cg-20-surcharge">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>Cess @ 4 %</span>
+                            <strong id="break-cg-20-cess">NIL</strong>
+                          </div>
+                          <div class="statement-row total-line">
+                            <span>Total Tax Payable</span>
+                            <strong id="break-cg-20-net-tax">NIL</strong>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-6">
+                        <div class="mini-panel">
+                          <h3>Breakdown - New Regime</h3>
+                          <div class="statement-row">
+                            <span>Sale Price</span>
+                            <strong id="break-sale-price-new">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>(-) Purchase Price</span>
+                            <strong id="break-cost">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>(-) Purchase Expenses</span>
+                            <strong id="break-purchase-expenses">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>(-) Improvement Cost</span>
+                            <strong id="break-improvement">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>(-) Sale Expenses</span>
+                            <strong id="break-expenses-new">NIL</strong>
+                          </div>
+                          <div class="statement-row highlight-line">
+                            <span>Long Term Capital Gain</span>
+                            <strong id="break-cg-12-amount">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>(-) Savings</span>
+                            <strong id="break-savings-new">NIL</strong>
+                          </div>
+                          <div class="statement-row highlight-line">
+                            <span>Taxable LTCG Amount</span>
+                            <strong id="break-taxable-12-amount">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>Tax</span>
+                            <strong id="break-cg-12-tax">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>Surcharge <span id="break-surcharge-rate-12"></span></span>
+                            <strong id="break-cg-12-surcharge">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>Cess @ 4 %</span>
+                            <strong id="break-cg-12-cess">NIL</strong>
+                          </div>
+                          <div class="statement-row total-line">
+                            <span>Total Tax Payable</span>
+                            <strong id="break-cg-12-net-tax">NIL</strong>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="recommendation-banner">
+                      <span class="kpi-icon">
+                      <i class="fa-solid fa-award"></i>
+                      </span>
+                      <div>
+                        <h3 id="recommended-title">Recommended: Calculate Tax</h3>
+                        <p id="recommended-copy">Enter your transaction details to compare old and new tax regimes.</p>
+                      </div>
+                      <div class="banner-saving">
+                        <small>Savings</small>
+                        <strong id="dashboard-tax-saved">NIL</strong>
+                      </div>
+                    </div>
+                    <!-- <div class="row compact-panels">
+                      <div class="col-lg-6">
+                        <div class="mini-panel">
+                          <h3>Breakdown (Recommended Regime)</h3>
+                          <div class="statement-row">
+                            <span>Sale Price</span>
+                            <strong id="break-sale-price">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>(-) Sale Expenses</span>
+                            <strong id="break-expenses">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>(-) Purchase Price</span>
+                            <strong id="break-purchase-price">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>(-) Purchase Expenses</span>
+                            <strong id="break-purchase-expenses">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>(-) Improvement Cost</span>
+                            <strong id="break-improvements">NIL</strong>
+                          </div>
+                          <div class="statement-row highlight-line">
+                            <span>Long Term Capital Gain</span>
+                            <strong id="break-ltcg">NIL</strong>
+                          </div>
+                          <div class="statement-row">
+                            <span>Tax</span>
+                            <strong id="break-tax">NIL</strong>
+                          </div>
+                          <div class="statement-row total-line">
+                            <span>Total Tax Payable</span>
+                            <strong id="break-total-tax">NIL</strong>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-6">
+                        <div class="mini-panel">
+                          <h3>Tax Comparison Visual</h3>
+                          <div class="bar-chart" aria-hidden="true">
+                            <div class="chart-axis">
+                              <span>Tax</span>
+                            </div>
+                            <div class="bar-wrap">
+                              <div class="tax-bar old-bar" id="oldTaxBar">
+                                <span id="oldTaxBarLabel">NIL</span>
+                              </div>
+                              <small>Old Regime</small>
+                            </div>
+                            <div class="bar-wrap">
+                              <div class="tax-bar new-bar" id="newTaxBar">
+                                <span id="newTaxBarLabel">NIL</span>
+                              </div>
+                              <small>New Regime</small>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      </div> -->
+                  </div>
+                </div>
+              </div>
+              <div class="row lower-grid">
+                <div class="col-lg-12">
+                  <div class="advisory-card">
+                    <h2>Net Realisation</h2>
+                    <div class="realisation-strip">
+                      <div>
+                        <small>Sale Price</small>
+                        <strong id="net-sale-price">NIL</strong>
+                      </div>
+                      <span>-</span>
+                      <div>
+                        <small>Less Transfer Expenses</small>
+                        <strong id="net-expenses">NIL</strong>
+                      </div>
+                      <span>-</span>
+                      <div>
+                        <small>Less Tax</small>
+                        <strong id="net-tax">NIL</strong>
+                      </div>
+                      <span>=</span>
+                      <div class="net-final">
+                        <small>Net Amount Received</small>
+                        <strong id="net-received">NIL</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row lower-grid">
+                <div class="col-lg-12">
+                  <div class="advisory-card">
+                    <h2>Investment Performance</h2>
+                    <div class="performance-grid">
+                      <div>
+                        <small>Purchase Price</small>
+                        <strong id="perf-purchase">NIL</strong>
+                      </div>
+                      <div>
+                        <small>Sale Price</small>
+                        <strong id="perf-sale">NIL</strong>
+                      </div>
+                      <div>
+                        <small>Absolute Gain</small>
+                        <strong id="perf-gain">NIL</strong>
+                      </div>
+                      <div>
+                        <small>Holding Period</small>
+                        <strong id="perf-holding">NIL</strong>
+                      </div>
+                      <div>
+                        <small>CAGR</small>
+                        <strong id="perf-cagr">NIL</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advisory-card savings-card">
+                <h2><span class="step-badge">E</span> Tax Savings Section (Exemptions & Deductions)</h2>
+                <div class="savings-grid">
+                  <div>
+                    <span>
+                    <i class="fa-solid fa-house-chimney"></i>
+                    </span>
+                    <small>New Property Investment</small>
+                    <strong id="sec54-property">NIL</strong>
+                    <small>Savings on Tax under Section 54</small>
+                    <strong id="sec54-saving">NIL</strong>
+                  </div>
+                  <div>
+                    <span>
+                    <i class="fa-solid fa-landmark"></i>
+                    </span>
+                    <small>Bonds</small>
+                    <strong id="sec54ec-bond">NIL</strong>
+                    <small>Savings on Tax under Section 54EC</small>
+                    <strong id="sec54ec-saving">NIL</strong>
+                  </div>
+                  <div>
+                    <span>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    </span>
+                    <small>Combined Investment</small>
+                    <strong id="combined-investment">NIL</strong>
+                    <small>Combined Savings on Tax</small>
+                    <strong id="combined-saving">NIL</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="advisory-card details-card">
+                <h2>Detailed Calculations</h2>
+                <div class="accordion" id="ltcgDetailsAccordion">
+                  <!-- <div class="detail-panel">
+                    <button class="detail-toggle" type="button" data-toggle="collapse" data-target="#oldRegimeDetails" aria-expanded="true" aria-controls="oldRegimeDetails"> Old Tax Regime <span>(With Indexation)</span>
+                    </button>
+                    <div id="oldRegimeDetails" class="collapse show" data-parent="#ltcgDetailsAccordion">
+                      <div class="detail-body">
+                        <div class="detail-row">
+                          <span>Indexed Purchase Cost:</span>
+                          <strong id="index-cost">NIL</strong>
+                        </div>
+                        <div class="detail-row">
+                          <span>Indexed Purchase Expenses:</span>
+                          <strong id="index-purchase-expenses">NIL</strong>
+                        </div>
+                        <div class="detail-row">
+                          <span>Indexed Improvement Cost:</span>
+                          <strong id="index-improvement">NIL</strong>
+                        </div>
+                        <div class="detail-row">
+                          <span>LTCG Amount:</span>
+                          <strong id="cg-20-amount">NIL</strong>
+                        </div>
+                        <div class="detail-row">
+                          <span>Taxable:</span>
+                          <strong id="taxable-20-amount">NIL</strong>
+                        </div>
+                        <div class="detail-row tax-row">
+                          <span>Tax @ 20%:</span>
+                          <strong id="tax-20">NIL</strong>
+                        </div>
+                        <div class="detail-row tax-row">
+                          <span>Surcharge <span class="surchargeRate"></span>: </span>
+                          <strong id="surcharge-20">NIL</strong>
+                        </div>
+                        <div class="detail-row tax-row">
+                          <span>Cess @ 4%:</span>
+                          <strong id="cess-20">NIL</strong>
+                        </div>
+                        <div class="detail-row total-detail">
+                          <span>Total Tax Payable:</span>
+                          <strong id="total-tax-20">NIL</strong>
+                        </div>
+                      </div>
+                    </div>
+                    </div>
+                    <div class="detail-panel">
+                    <button class="detail-toggle collapsed" type="button" data-toggle="collapse" data-target="#newRegimeDetails" aria-expanded="false" aria-controls="newRegimeDetails"> New Tax Regime <span>(Without Indexation)</span>
+                    </button>
+                    <div id="newRegimeDetails" class="collapse" data-parent="#ltcgDetailsAccordion">
+                      <div class="detail-body">
+                        <div class="detail-row">
+                          <span>LTCG Amount:</span>
+                          <strong id="ltcg-12-amount">NIL</strong>
+                        </div>
+                        <div class="detail-row">
+                          <span>Taxable:</span>
+                          <strong id="taxable-12-amount">NIL</strong>
+                        </div>
+                        <div class="detail-row tax-row">
+                          <span>LTCG Tax @ 12.5%:</span>
+                          <strong id="tax-12">NIL</strong>
+                        </div>
+                        <div class="detail-row tax-row">
+                          <span>Surcharge <span class="surchargeRate"></span>: </span>
+                          <strong id="surcharge-12">NIL</strong>
+                        </div>
+                        <div class="detail-row tax-row">
+                          <span>Cess @ 4%:</span>
+                          <strong id="cess-12">NIL</strong>
+                        </div>
+                        <div class="detail-row total-detail">
+                          <span>Total Tax Payable:</span>
+                          <strong id="total-tax-12">NIL</strong>
+                        </div>
+                      </div>
+                    </div>
+                    </div> -->
+                  <div class="detail-panel">
+                    <button class="detail-toggle" type="button" data-toggle="collapse" data-target="#notesDetails" aria-expanded="true" aria-controls="notesDetails"> Notes & Assumptions </button>
+                    <div id="notesDetails" class="collapse show" data-parent="#ltcgDetailsAccordion">
+                      <div class="detail-body notes">
+                        <ol>
+                          <li><strong>Holding Period:</strong> More than 24 months is treated as a long term capital asset.</li>
+                          <li><strong>Calculation:</strong> LTCG = Selling Price - (Indexed Purchase Cost + Expenses + Improvements).</li>
+                          <li><strong>Indexation Benefit:</strong> Cost Inflation Index adjusts purchase price for inflation and can reduce taxable gain.</li>
+                          <li><strong>Tax Rate:</strong> Old regime uses 20% with indexation. New regime uses 12.5% without indexation.</li>
+                          <li><strong>Expenses Allowed:</strong> Brokerage, legal fees, and transfer charges can be deducted.</li>
+                          <li><strong>Exemptions & Deductions:</strong> For capital gains tax in India, only capital improvements are generally added to the cost of acquisition. Routine maintenance or personal expenses are not.
+                            <ul>
+                              <li>
+                                <strong>Generally allowed as improvement costs</strong>
+                                <ul>
+                                  <li>These are examples that can qualify if supported by evidence and applicable tax rules:</li>
+                                  <li>Structural additions (new floor, room, basement)</li>
+                                  <li>Major renovation that enhances the property's value</li>
+                                  <li>Extension of the built-up area</li>
+                                  <li>Replacement of the roof (where it is a capital improvement)</li>
+                                  <li>Permanent modular kitchen (if treated as part of the property)</li>
+                                  <li>Built-in wardrobes fixed to the property</li>
+                                  <li>Permanent flooring replacement (e.g. marble, granite)</li>
+                                  <li>Electrical rewiring as part of a major renovation</li>
+                                  <li>Plumbing replacement during a major renovation</li>
+                                  <li>Boundary wall, gate, or compound wall</li>
+                                  <li>Lift installation in an independent building</li>
+                                  <li>Government charges paid for property regularisation or conversion, where they form part of the property's capital cost</li>
+                                </ul>
+                              </li>
+                              <li>
+                                <strong>Generally not allowed as improvement costs</strong>
+                                <ul>
+                                  <li>These are typically considered repairs, maintenance, or personal expenses:</li>
+                                  <li>Painting and whitewashing</li>
+                                  <li>Annual maintenance charges</li>
+                                  <li>Society maintenance charges</li>
+                                  <li>Routine plumbing repairs</li>
+                                  <li>Minor electrical repairs</li>
+                                  <li>Pest control</li>
+                                  <li>Cleaning expenses</li>
+                                  <li>Gardening and landscaping maintenance</li>
+                                  <li>Interior decoration that is not permanently attached</li>
+                                  <li>Curtains, blinds, loose furniture</li>
+                                  <li>Appliances such as ACs, refrigerators, washing machines</li>
+                                  <li>Television, home theatre systems</li>
+                                  <li>Generator or inverter (unless permanently integrated into the building in a way that qualifies as a capital improvement)</li>
+                                  <li>Property tax</li>
+                                  <li>Home insurance</li>
+                                  <li>Electricity and water bills</li>
+                                  <li>Loan interest (this is governed by separate tax provisions and is not generally treated as a cost of improvement for capital gains)</li>
+                                </ul>
+                              </li>
+                            </ul>
+                          </li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="fv">
+              <div class="planner-hero" style="margin-bottom: 20px;">
+                <div class="container-fluid planner-container">
+                  <div class="row align-items-center">
+                    <div class="col-lg-12">
+                      <p class="eyebrow">Andlay Estates Advisory</p>
+                      <h1>Real Estate - Investment Future Value</h1>
+                      <p class="hero-copy">Calculate and compare your Future Value of your Investment, then plan and invest your money.</p>
+                    </div>
+                    <!-- <div class="col-lg-7">
+                      <div class="top-kpis">
+                        <div class="kpi-item">
+                          <span class="kpi-icon">
+                          <i class="fa-solid fa-award"></i>
+                          </span>
+                          <span class="kpi-label">Opportunity Cost</span>
+                          <strong id="kpi-opportunity-cost">Calculate</strong>
+                          <small>Gross opportunity cost of money invested</small>
+                        </div>
+                        <div class="kpi-item">
+                          <span class="kpi-icon">
+                          <i class="fa-solid fa-piggy-bank"></i>
+                          </span>
+                          <span class="kpi-label">Gross Amount Paid</span>
+                          <strong id="kpi-amount-paid">NIL</strong>
+                          <small>Gross investment / amount paid over the period of time</small>
+                        </div>
+                        <div class="kpi-item">
+                          <span class="kpi-icon">
+                          <i class="fa-solid fa-sack-dollar"></i>
+                          </span>
+                          <span class="kpi-label">Projected Future Value</span>
+                          <strong id="kpi-future-value">NIL</strong>
+                          <small>Projected Future Value of your money</small>
+                        </div>
+                        <div class="kpi-item">
+                          <span class="kpi-icon">
+                          <i class="fa-solid fa-gauge-high"></i>
+                          </span>
+                          <span class="kpi-label">Real Value</span>
+                          <strong id="kpi-real-value">NIL</strong>
+                          <small>Real Value of your money after inflation adjustment</small>
+                        </div>
+                      </div>
+                    </div> -->
+                  </div>
+                </div>
+              </div>
+              <div class="calculator-container">
+                <div class="header-wrapper section-spacer">
+                  <div>
+                    <h1 class="primary-title">Real Estate - Investment Future Value</h1>
+                    <p class="subtitle">Understand the true future value of your real estate investment.</p>
+                  </div>
+                  <div class="callout-box">
+                    <i class="fa-solid fa-lightbulb callout-icon"></i>
+                    <div>
+                      <h4 class="callout-title">Time value of money matters.</h4>
+                      <p class="callout-desc">₹1 today is worth more than ₹1 tomorrow.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-panel section-spacer">
+                  <div class="title-row">
+                    <div class="badge-title-group">
+                      <span class="number-badge">1</span>
+                      <h2 class="section-heading">Input Your Investment Details</h2>
+                    </div>
+                    <button id="add-milestone" class="btn-secondary">
+                    <i class="fa-solid fa-plus"></i> Add Milestone </button>
+                  </div>
+                  <div class="inputs-grid-top">
+                    <div>
+                      <label class="form-label">Size of the Apartment (Sq. Ft.)</label>
+                      <input type="number" id="apt-size" value="2000" class="form-control" placeholder="e.g. 2000">
+                    </div>
+                    <div>
+                      <label class="form-label">Per Sq. Ft. Rate (₹)</label>
+                      <input type="number" id="apt-psf-rate" value="5000" class="form-control" placeholder="e.g. 5000">
+                    </div>
+                    <div>
+                      <label class="form-label">Cost of the Apartment (Total Base Value)</label>
+                      <input type="number" id="apt-cost" value="10000000" class="form-control" placeholder="e.g. 10000000">
+                    </div>
+                  </div>
+                  <div class="field-notice-strip">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Only 2 fields are required. The 3rd field will auto-populate.
+                  </div>
+                  <div style="margin-top: 0.5rem;">
+                    <label class="form-label" style="color: #475569; margin-bottom: 0.5rem;">Payment Milestones</label>
+                    <div id="milestone-container"></div>
+                  </div>
+                  <div class="inputs-grid-bottom">
+                    <div>
+                      <label class="form-label">
+                        <!-- Expected Rate of Return (XIRR) (% p.a.)  --> Target XIRR (% p.a.) <i class="fa-solid fa-circle-info" style="color: #cbd5e1; font-size:0.8rem;" title="Annual return you'd expect from alternative asset tracking options"></i>
+                      </label>
+                      <input type="number" id="global-rate" value="10" class="form-control">
+                    </div>
+                    <div>
+                      <label class="form-label">Exit/Sale Date</label>
+                      <input type="date" id="possession-date" value="2029-01-01" class="form-control">
+                    </div>
+                  </div>
+                  <button id="calculate-btn" class="btn-primary"> Calculate Future Value Parameters </button>
+                </div>
+                <div class="section-spacer">
+                  <div class="badge-title-group" style="margin-bottom: 1rem;">
+                    <span class="number-badge">2</span>
+                    <h2 class="section-heading">Results Overview</h2>
+                  </div>
+                  <div class="results-grid">
+                    <div class="result-card card-neutral">
+                      <p class="card-label">Total Investment</p>
+                      <h3 id="res-total-paid" class="card-value">₹0</h3>
+                      <p id="res-total-paid-lakh" class="card-subtext">(₹0 Lakh)</p>
+                      <div id="psf-total-paid" class="per-sqft-lbl text-dark">₹0 / Sq. Ft.</div>
+                    </div>
+                    <div class="result-card card-orange">
+                      <p class="card-label card-label-orange">
+                        <!-- Opportunity Cost -->Required Profit @ <span class="meta-rate mata-value">10 % p.a.</span>
+                      </p>
+                      <h3 id="res-opp-cost" class="card-value card-value-orange">₹0</h3>
+                      <p id="res-opp-cost-lakh" class="card-subtext card-subtext-orange">(₹0 Lakh)</p>
+                      <div id="psf-opp-cost" class="per-sqft-lbl card-value-orange">₹0 / Sq. Ft.</div>
+                    </div>
+                    <div class="result-card card-emerald">
+                      <p class="card-label card-label-emerald">Required Exit Value @ <span class="meta-rate mata-value">10 % p.a.</span>
+                      </p>
+                      <h3 id="res-future-value" class="card-value card-value-emerald">₹0</h3>
+                      <p id="res-future-value-lakh" class="card-subtext card-subtext-emerald">(₹0 Lakh)</p>
+                      <div id="psf-future-value" class="per-sqft-lbl card-value-emerald">₹0 / Sq. Ft.</div>
+                    </div>
+                    <!-- <div class="result-card card-blue">
+                      <p class="card-label card-label-blue">Real Exit Value (Inflation Adj.)</p>
+                      <h3 id="res-real-value" class="card-value card-value-blue">₹0</h3>
+                      <p id="res-real-value-lakh" class="card-subtext card-subtext-blue">(₹0 Lakh)</p>
+                      <div id="psf-real-value" class="per-sqft-lbl card-value-blue">₹0 / Sq. Ft.</div>
+                    </div> -->
+                  </div>
+                  <div class="meta-bar">
+                    <div>Assumed Rate of Return: <span class="meta-rate meta-value">10% p.a.</span>
+                    </div>
+                    <div>Possession Date: <span id="meta-date" class="meta-value">01 Jan 2029</span>
+                    </div>
+                    <div>Inflation Assumed: <span class="meta-value" id="inflationAssumed">5% p.a.</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="graph-panel section-spacer">
+                  <h4 class="sub-heading">Investment vs Required Exit Value</h4>
+                  <div class="chart-container">
+                    <canvas id="growthChart"></canvas>
+                  </div>
+                  <div class="info-strip">
+                    <i class="fa-solid fa-circle-info" style="color: #64748b;"></i>
+                    <p class="info-text">The gap between Amount Paid and Future Value visualizes your cumulative Opportunity Cost over time.</p>
+                  </div>
+                </div>
+                <div class="table-panel section-spacer">
+                  <div>
+                    <h4 class="sub-heading" style="display: flex; align-items: center; gap: 0.25rem;">
+                      <i class="fa-solid fa-scale-unbalanced" style="color: #143e2e; margin-right: 2px;"></i> Projected Sale Price Matrix (Custom XIRR Targets)
+                    </h4>
+                    <p class="table-desc">Modify the target XIRR percentages below to see the required property valuation and implied target price per Sq. Ft.</p>
+                  </div>
+                  <div class="responsive-table-wrapper">
+                    <table class="matrix-table">
+                      <thead>
+                        <tr>
+                          <th>Target Return (Annual XIRR %)</th>
+                          <th class="text-right">Required Sale Price / Val.</th>
+                          <th class="text-right">Net Profit Realized</th>
+                        </tr>
+                      </thead>
+                      <tbody id="xirr-table-rows"></tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="section-spacer">
+                  <h4 class="sub-heading">Comparison with Alternative Investments</h4>
+                  <div class="comparison-grid">
+                    <div class="comp-card">
+                      <span class="comp-title">Fixed Deposit (Post Tax)</span>
+                      <div class="comp-rate">7% p.a.</div>
+                      <div class="comp-lbl">Future Value</div>
+                      <div id="comp-fd-val" class="comp-val">₹0</div>
+                      <div id="comp-fd-lakh" class="comp-sub">(₹0 Lakh)</div>
+                      <!-- <div id="psf-comp-fd" class="per-sqft-lbl" style="color:#64748b; margin-top:4px;">₹0 / Sq. Ft.</div> -->
+                    </div>
+                    <div class="comp-card">
+                      <span class="comp-title">Debt Mutual Fund (Post Tax)</span>
+                      <div class="comp-rate">9% p.a.</div>
+                      <div class="comp-lbl">Future Value</div>
+                      <div id="comp-mf-val" class="comp-val">₹0</div>
+                      <div id="comp-mf-lakh" class="comp-sub">(₹0 Lakh)</div>
+                      <!-- <div id="psf-comp-mf" class="per-sqft-lbl" style="color:#64748b; margin-top:4px;">₹0 / Sq. Ft.</div> -->
+                    </div>
+                    <div class="comp-card comp-card-custom">
+                      <span class="comp-title comp-title-custom">Your Assumption</span>
+                      <div id="comp-custom-rate" class="comp-rate comp-rate-custom">10% p.a.</div>
+                      <div class="comp-lbl comp-lbl-custom">Future Value</div>
+                      <div id="comp-custom-val" class="comp-val comp-val-custom">₹0</div>
+                      <div id="comp-custom-lakh" class="comp-sub comp-sub-custom">(₹0 Lakh)</div>
+                      <div id="psf-comp-custom" class="per-sqft-lbl comp-title-custom" style="margin-top:4px;">₹0 / Sq. Ft.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="guardrail-card">
+                  <div class="guardrail-icon-box">
+                    <i class="fa-solid fa-shield-halved"></i>
+                  </div>
+                  <p class="guardrail-text">This tool architecture balances inputs across chronological milestones to model alternative cash allocation parameters correctly against spatial metrics.</p>
+                </div>
+                <div class="disclaimer-strip">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Note: This calculator is for illustration purposes only. Actual returns may vary based on market conditions, holding tenures, and execution timelines.</span>
+                </div>
+              </div>
+              <!-- <div class="calculator-container"><div class="header-wrapper section-spacer"><div><h1 class="primary-title">Real Estate Opportunity Cost Calculator</h1><p class="subtitle">Understand the true future value and opportunity cost of your real estate investment.</p></div><div class="callout-box"><i data-lucide="lightbulb" class="callout-icon"></i><div><h4 class="callout-title">Time value of money matters.</h4><p class="callout-desc">₹1 today is worth more than ₹1 tomorrow.</p></div></div></div><div class="form-panel section-spacer"><div class="title-row"><div class="badge-title-group"><span class="number-badge">1</span><h2 class="section-heading">Input Your Investment Details</h2></div><button id="add-milestone" class="btn-secondary"><i data-lucide="plus" style="width: 14px; height: 14px;"></i> Add Milestone
+                </button></div><div style="margin-top: 1.25rem;"><label class="form-label" style="color: #475569; margin-bottom: 0.5rem;">Payment Milestones</label><div id="milestone-container" class="milestone-container"></div></div><div class="inputs-grid"><div><label class="form-label">
+                        Expected Rate of Return (% p.a.) 
+                        <i data-lucide="info" style="width: 14px; height: 14px; color: #cbd5e1;" title="Annual interest rate you'd expect from alternative investments"></i></label><input type="number" id="global-rate" value="10" class="form-control"></div><div><label class="form-label">Possession / Sale Date</label><input type="date" id="possession-date" value="2027-01-01" class="form-control"></div></div><button id="calculate-btn" class="btn-primary">
+                Calculate Future Value
+                </button></div><div class="section-spacer"><div class="badge-title-group" style="margin-bottom: 1rem;"><span class="number-badge">2</span><h2 class="section-heading">Results Overview</h2></div><div class="results-grid"><div class="result-card card-neutral"><p class="card-label">Total Amount Paid</p><h3 id="res-total-paid" class="card-value">₹0</h3><p id="res-total-paid-lakh" class="card-subtext">(₹0 Lakh)</p></div><div class="result-card card-orange"><p class="card-label card-label-orange">Opportunity Cost</p><h3 id="res-opp-cost" class="card-value card-value-orange">₹0</h3><p id="res-opp-cost-lakh" class="card-subtext card-subtext-orange">(₹0 Lakh)</p></div><div class="result-card card-emerald"><p class="card-label card-label-emerald">Future Value</p><h3 id="res-future-value" class="card-value card-value-emerald">₹0</h3><p id="res-future-value-lakh" class="card-subtext card-subtext-emerald">(₹0 Lakh)</p></div><div class="result-card card-blue"><p class="card-label card-label-blue">Real Value at Possession</p><h3 id="res-real-value" class="card-value card-value-blue">₹0</h3><p id="res-real-value-lakh" class="card-subtext card-subtext-blue">(₹0 Lakh)</p></div></div><div class="meta-bar"><div>Assumed Rate of Return: <span id="meta-rate" class="meta-value">10% p.a.</span></div><div>Possession Date: <span id="meta-date" class="meta-value">01 Jan 2027</span></div><div>Inflation Assumed: <span class="meta-value">6% p.a.</span></div></div></div><div class="graph-panel section-spacer"><h4 class="sub-heading">Investment Timeline & Growth</h4><div class="chart-container"><canvas id="growthChart"></canvas></div><div class="info-strip"><i data-lucide="info" class="info-icon-inline" style="color: #64748b;"></i><p class="info-text">The gap between Amount Paid and Future Value visualizes your cumulative Opportunity Cost over time.</p></div></div>-->
+                                                            <!-- <div class="table-panel section-spacer"><div><h4 class="sub-heading" style="display: flex; align-items: center; gap: 0.25rem;">
+                    Required Sale Price for Target Returns 
+                    <i data-lucide="info" style="width: 16px; height: 16px; color: #94a3b8;" title="Target sale structures matching compounding financial goals"></i></h4><p class="table-desc">Estimated property valuation needed on possession date to hit respective yields.</p></div><div class="responsive-table-wrapper"><table class="matrix-table"><thead><tr><th>Target Return (IRR)</th><th class="text-right">Required Sale Price</th><th class="text-right">Profit over Amount Paid</th></tr></thead><tbody id="irr-table-rows"></tbody></table></div></div> -->
+              <!-- <div class="table-panel section-spacer"><div><h4 class="sub-heading" style="display: flex; align-items: center; gap: 0.25rem;"><i class="fa-solid fa-scale-unbalanced" style="color: #143e2e; margin-right: 4px;"></i>
+                Projected Sale Price Matrix (XIRR Metrics)
+                </h4><p class="table-desc">Calculated based on your exact payment calendar milestones against target annualized equity yields at possession date.</p></div><div class="responsive-table-wrapper"><table class="matrix-table"><thead><tr><th>Target Annual Return (XIRR)</th><th class="text-right">Required Sale Price</th><th class="text-right">Net Profit Realized</th></tr></thead><tbody id="xirr-table-rows"></tbody></table></div> -->
+              <!-- </div><div class="section-spacer"><h4 class="sub-heading">Comparison with Alternative Investments</h4><div class="comparison-grid"><div class="comp-card"><span class="comp-title">Fixed Deposit (Post Tax)</span><div class="comp-rate">7% p.a.</div><div class="comp-lbl">Future Value</div><div id="comp-fd-val" class="comp-val">₹0</div><div id="comp-fd-lakh" class="comp-sub">(₹0 Lakh)</div></div><div class="comp-card"><span class="comp-title">Debt Mutual Fund (Post Tax)</span><div class="comp-rate">9% p.a.</div><div class="comp-lbl">Future Value</div><div id="comp-mf-val" class="comp-val">₹0</div><div id="comp-mf-lakh" class="comp-sub">(₹0 Lakh)</div></div><div class="comp-card comp-card-custom"><span class="comp-title comp-title-custom">Your Assumption</span><div id="comp-custom-rate" class="comp-rate comp-rate-custom">10% p.a.</div><div class="comp-lbl comp-lbl-custom">Future Value</div><div id="comp-custom-val" class="comp-val comp-val-custom">₹0</div><div id="comp-custom-lakh" class="comp-sub comp-sub-custom">(₹0 Lakh)</div></div></div></div><div class="guardrail-card"><div class="guardrail-icon-box"><i data-lucide="shield-check" style="width: 20px; height: 20px;"></i></div><p class="guardrail-text">This tool architecture balances inputs across chronological milestones to model alternative cash allocation parameters correctly.</p></div><div class="disclaimer-strip"><i data-lucide="info" class="info-icon-inline"></i><span>Note: This calculator is for illustration purposes only. Actual returns may vary based on market conditions and execution timelines.</span></div></div> -->
+            </div>
+
+            <div class="tab-pane fade" id="xirr">
+              <div class="planner-hero" style="margin-bottom: 20px;">
+                <div class="container-fluid planner-container">
+                  <div class="row align-items-center">
+                    <div class="col-lg-12">
+                      <p class="eyebrow">Andlay Estates Advisory</p>
+                      <h1>Real Estate - Return & Performance Calculator</h1>
+                      <p class="hero-copy">Model transaction cash flows across construction milestones to calculate true annualized returns (XIRR).</p>
+                    </div>
+                  </div>
+                </div>
+              </div>  
+
+                  <div class="calculator-container">
+        
+        <!-- Header -->
+        <div class="header-wrapper section-spacer">
+            <div>
+                <h1 class="primary-title">Real Estate Return & Performance Calculator</h1>
+                <p class="subtitle">Analyze property profitability architecture based on capital distribution timelines.</p>
+            </div>
+            <div class="callout-box">
+                <i class="fa-solid fa-chart-line callout-icon"></i>
+                <div>
+                    <h4 class="callout-title">Exit Yield Analytics</h4>
+                    <p class="callout-desc">Solves internal and compound annualized yields relative to time outlays.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. Form Section -->
+        <div class="form-panel section-spacer">
+            <div class="title-row">
+                <div class="badge-title-group">
+                    <span class="number-badge">1</span>
+                    <h2 class="section-heading">Input Asset & Exit Valuation</h2>
+                </div>
+                <button id="add-xirr-milestone" class="btn-secondary">
+                    <i class="fa-solid fa-plus"></i> Add Milestone
+                </button>
+            </div>
+
+            <!-- Spatial Matrix Auto-Calculation Blocks -->
+            <div class="inputs-grid-top">
+                <div>
+                    <label class="form-label">Size of the Apartment (Sq. Ft.)</label>
+                    <input type="number" id="xirr-apt-size" value="2000" class="form-control" placeholder="e.g. 2000">
+                </div>
+                <div>
+                    <label class="form-label">Per Sq. Ft. Rate (₹)</label>
+                    <input type="number" id="xirr-apt-psf-rate" value="5000" class="form-control" placeholder="e.g. 5000">
+                </div>
+                <div>
+                    <label class="form-label">Cost of the Apartment (Base Price)</label>
+                    <input type="number" id="xirr-apt-cost" value="10000000" class="form-control" placeholder="e.g. 10000000">
+                </div>
+            </div>
+            <div class="field-notice-strip">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Only 2 structural layout fields are required. The 3rd updates automatically.
+            </div>
+
+            <div style="margin-top: 0.5rem;">
+                <label class="form-label" style="color: #475569; margin-bottom: 0.5rem;">Payment Schedule Allocation</label>
+                <div id="xirr-milestone-container">
+                    <!-- Dynamic Milestones -->
+                </div>
+            </div>
+
+            <div class="inputs-grid-bottom">
+                <div>
+                    <label class="form-label">Expected Sale / Exit Price (₹)</label>
+                    <input type="number" id="xirr-exit-price" value="15000000" class="form-control" placeholder="e.g. 15000000">
+                </div>
+                <div>
+                    <label class="form-label">Exit / Sale Date</label>
+                    <input type="date" id="xirr-possession-date" value="2029-01-01" class="form-control">
+                </div>
+            </div>
+
+            <button id="calculate-btn" class="btn-primary">
+                Run Investment Performance Audit
+            </button>
+        </div>
+
+        <!-- 2. Results Overview Dashboard -->
+        <div class="section-spacer">
+            <div class="badge-title-group" style="margin-bottom: 1rem;">
+                <span class="number-badge">2</span>
+                <h2 class="section-heading">Yield Metrics Overview</h2>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card card-emerald">
+                    <p class="card-label card-label-emerald">XIRR</p>
+                    <h3 id="res-xirr" class="card-value card-value-emerald">0.00%</h3>
+                    <p class="card-subtext">Internal Rate of Return (Time-Weighted)</p>
+                </div>
+                <div class="result-card card-blue">
+                    <p class="card-label card-label-blue">ROI</p>
+                    <h3 id="res-roi" class="card-value card-value-blue">0.00%</h3>
+                    <p id="res-absolute-profit" class="card-subtext">Absolute Gain: ₹0</p>
+                </div>
+                <div class="result-card card-purple">
+                    <p class="card-label card-label-purple">CAGR</p>
+                    <h3 id="res-cagr" class="card-value card-value-purple">0.00%</h3>
+                    <p class="card-subtext">Compounded Annual Growth Rate</p>
+                </div>
+            </div>
+
+            <div class="meta-bar">
+                <div>Total Outlay Paid: <span id="meta-total-paid" class="meta-value">₹0</span></div>
+                <div>Target Valuation Exit: <span id="meta-xirr-exit-price" class="meta-value">₹0</span></div>
+                <div>Projected Horizon: <span id="meta-horizon" class="meta-value">0 Years</span></div>
+            </div>
+        </div>
+
+        <!-- 3. Chronological Future Value Ledger Table Matrix -->
+        <div class="table-panel section-spacer">
+            <div>
+                <h4 class="sub-heading" style="display: flex; align-items: center; gap: 0.25rem;">
+                    <i class="fa-solid fa-table-list" style="color: #143e2e; margin-right: 2px;"></i>
+                    Chronological Future Value Ledger Breakdown
+                </h4>
+                <p class="table-desc">Calculated contribution weight distribution mapping cash segments forward to the target sale/exit window metrics.</p>
+            </div>
+            <div class="responsive-table-wrapper">
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Milestone Milestone Details</th>
+                            <th>Date Paid</th>
+                            <th class="text-right">Principal Amount</th>
+                            <th class="text-right">Calculated Amount (XIRR Base) on Exit Date</th>
+                            <th class="text-right">ROI (%)</th>
+                            <th class="text-right">CAGR (% p.a.)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ledger-table-rows">
+                        <!-- Content Injected via Calc Loop Engine -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 4. Graph Timeline Presentation Section -->
+        <div class="graph-panel section-spacer">
+            <h4 class="sub-heading">Investment Timeline & Growth</h4>
+            <div class="chart-container">
+                <canvas id="growthXIRRChart"></canvas>
+            </div>
+            <div class="info-strip">
+                <i class="fa-solid fa-circle-info" style="color: #64748b;"></i>
+                <p class="info-text">Visualizes the growth vector of dynamic capital values matching the targeted internal XIRR milestone baseline.</p>
+            </div>
+        </div>
+
+        <!-- 5. Projected Sale Price Matrix Section -->
+        <div class="table-panel section-spacer">
+            <div>
+                <h4 class="sub-heading" style="display: flex; align-items: center; gap: 0.25rem;">
+                    <i class="fa-solid fa-layer-group" style="color: #143e2e; margin-right: 2px;"></i>
+                    Projected Sale Price Matrix (Custom Sale/Exit Price Targets)
+                </h4>
+                <p class="table-desc">Simulate structural variant trajectories by tailoring custom terminal value conditions.</p>
+            </div>
+            <div class="responsive-table-wrapper">
+                <table class="matrix-table" id="matrix-target-table">
+                    <thead>
+                        <tr>
+                            <th>Target Sale/Exit Price (₹)</th>
+                            <th class="text-right">Per Sq. Ft. Price</th>
+                            <th class="text-right">Net Profit Realized Amount</th>
+                            <th class="text-right">XIRR</th>
+                            <th class="text-right">ROI</th>
+                            <th class="text-right">CAGR</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Row 1: Base Input (Non-Editable Elements) -->
+                        <tr id="matrix-row-base" style="background-color: rgba(236, 253, 245, 0.4);">
+                            <td class="text-dark" id="m-base-price">₹0</td>
+                            <td class="text-right text-dark" id="m-base-psf">₹0</td>
+                            <td class="text-right text-emerald" id="m-base-profit">₹0</td>
+                            <td class="text-right text-bold-dark" id="m-base-xirr">0.00%</td>
+                            <td class="text-right text-dark" id="m-base-roi">0.00%</td>
+                            <td class="text-right text-dark" id="m-base-cagr">0.00%</td>
+                        </tr>
+                        <!-- Row 2: Scenario Custom A (Editable Elements) -->
+                        <tr class="editable-matrix-row" data-row-idx="1">
+                            <td>
+                                <input type="number" class="table-input-price target-matrix-input" value="18000000">
+                            </td>
+                            <td class="text-right text-dark matrix-out-psf">₹0</td>
+                            <td class="text-right text-emerald matrix-out-profit">₹0</td>
+                            <td class="text-right text-bold-dark matrix-out-xirr">0.00%</td>
+                            <td class="text-right text-dark matrix-out-roi">0.00%</td>
+                            <td class="text-right text-dark matrix-out-cagr">0.00%</td>
+                        </tr>
+                        <!-- Row 3: Scenario Custom B (Editable Elements) -->
+                        <tr class="editable-matrix-row" data-row-idx="2">
+                            <td>
+                                <input type="number" class="table-input-price target-matrix-input" value="20000000">
+                            </td>
+                            <td class="text-right text-dark matrix-out-psf">₹0</td>
+                            <td class="text-right text-emerald matrix-out-profit">₹0</td>
+                            <td class="text-right text-bold-dark matrix-out-xirr">0.00%</td>
+                            <td class="text-right text-dark matrix-out-roi">0.00%</td>
+                            <td class="text-right text-dark matrix-out-cagr">0.00%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footers and Guardrails -->
+        <div class="guardrail-card">
+            <div class="guardrail-icon-box">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <p class="guardrail-text">Return indices utilize numerical approximations (Newton-Raphson structures) to track structural XIRR functions correctly against non-periodic cash outlays.</p>
+        </div>
+
+        <div class="disclaimer-strip">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Note: This yield matrix model relies on internal financial equations. Actual results are dependent on final asset execution profiles.</span>
+        </div>
+
+    </div>            
+              <!-- <div class="container-block mt-5">
+                <div class="row">
+                  <div class="col-lg-8 mb-4">
+                    <div class="calculator-card-input-xirr">
+                      <div class="step-badge">1</div>
+                      <h2 class="section-title">Property Cost & Payment Schedule</h2>
+                      <div class="row specs-grid mb-4">
+                        <div class="col-md-4 mb-2">
+                          <label class="input-label">Size (Bareshell Sq. Ft.)</label>
+                          <input type="number" id="xirr-size" class="form-control-custom font-weight-bold" value="5600">
+                        </div>
+                        <div class="col-md-4 mb-2">
+                          <label class="input-label">Effective Price (₹ / Sq. Ft.)</label>
+                          <input type="number" id="xirr-rate" class="form-control-custom font-weight-bold" value="35175">
+                        </div>
+                        <div class="col-md-4 mb-2">
+                          <label class="input-label">Net Sale Value (₹)</label>
+                          <input type="text" id="xirr-net-sale-value" class="form-control-custom font-weight-bold readonly-bg" value="19,69,80,000" readonly>
+                        </div>
+                      </div>
+                      <div class="table-responsive">
+                        <table class="table table-milestones" id="milestones-table">
+                          <thead>
+                            <tr class="maroon-hdr">
+                              <th style="width: 45%;">Payment Schedule Milestone</th>
+                              <th style="width: 15%;">% Payable</th>
+                              <th style="width: 20%;">Amount Payable (₹)</th>
+                              <th style="width: 20%;">Date of Payment</th>
+                            </tr>
+                          </thead>
+                          <tbody id="xirr-milestone-body">
+                            <tr class="milestone-row">
+                              <td><input type="text" class="m-desc" value="Booking"></td>
+                              <td><input type="number" class="m-pct" value="10.00" step="0.01">%</td>
+                              <td><input type="number" class="m-amt" value="19698000"></td>
+                              <td><input type="date" class="m-date" value="2026-07-01"></td>
+                            </tr>
+                            <tr class="milestone-row">
+                              <td><input type="text" class="m-desc" value="Upon execution & registration (Within 90 Days)"></td>
+                              <td><input type="number" class="m-pct" value="10.00" step="0.01">%</td>
+                              <td><input type="number" class="m-amt" value="19698000"></td>
+                              <td><input type="date" class="m-date" value="2026-09-01"></td>
+                            </tr>
+                            <tr class="milestone-row">
+                              <td><input type="text" class="m-desc" value="Upon completion of Ground Floor / 18 months"></td>
+                              <td><input type="number" class="m-pct" value="10.00" step="0.01">%</td>
+                              <td><input type="number" class="m-amt" value="19698000"></td>
+                              <td><input type="date" class="m-date" value="2028-01-01"></td>
+                            </tr>
+                            <tr class="milestone-row">
+                              <td><input type="text" class="m-desc" value="Upon completion of Floor 6 / 24 months"></td>
+                              <td><input type="number" class="m-pct" value="10.00" step="0.01">%</td>
+                              <td><input type="number" class="m-amt" value="19698000"></td>
+                              <td><input type="date" class="m-date" value="2028-07-01"></td>
+                            </tr>
+                            <tr class="milestone-row">
+                              <td><input type="text" class="m-desc" value="Upon completion of Floor 16 / 30 months"></td>
+                              <td><input type="number" class="m-pct" value="7.50" step="0.01">%</td>
+                              <td><input type="number" class="m-amt" value="14773500"></td>
+                              <td><input type="date" class="m-date" value="2029-01-01"></td>
+                            </tr>
+                            <tr class="milestone-row">
+                              <td><input type="text" class="m-desc" value="Upon completion of Floor 26 / 36 months"></td>
+                              <td><input type="number" class="m-pct" value="7.50" step="0.01">%</td>
+                              <td><input type="number" class="m-amt" value="14773500"></td>
+                              <td><input type="date" class="m-date" value="2029-07-01"></td>
+                            </tr>
+                            <tr class="milestone-row">
+                              <td><input type="text" class="m-desc" value="Upon completion of Floor 36 / 42 months"></td>
+                              <td><input type="number" class="m-pct" value="7.50" step="0.01">%</td>
+                              <td><input type="number" class="m-amt" value="14773500"></td>
+                              <td><input type="date" class="m-date" value="2030-01-01"></td>
+                            </tr>
+                            <tr class="milestone-row">
+                              <td><input type="text" class="m-desc" value="Upon completion of Terrace level / 48 months"></td>
+                              <td><input type="number" class="m-pct" value="7.50" step="0.01">%</td>
+                              <td><input type="number" class="m-amt" value="14773500"></td>
+                              <td><input type="date" class="m-date" value="2030-07-01"></td>
+                            </tr>
+                            <tr class="milestone-row">
+                              <td><input type="text" class="m-desc" value="Completion of waterproofing & walls"></td>
+                              <td><input type="number" class="m-pct" value="10.00" step="0.01">%</td>
+                              <td><input type="number" class="m-amt" value="19698000"></td>
+                              <td><input type="date" class="m-date" value="2031-01-01"></td>
+                            </tr>
+                            <tr class="milestone-row">
+                              <td><input type="text" class="m-desc" value="On application of Occupation Certificate"></td>
+                              <td><input type="number" class="m-pct" value="10.00" step="0.01">%</td>
+                              <td><input type="number" class="m-amt" value="19698000"></td>
+                              <td><input type="date" class="m-date" value="2031-07-01"></td>
+                            </tr>
+                            <tr class="milestone-row">
+                              <td><input type="text" class="m-desc" value="On Offer of Possession"></td>
+                              <td><input type="number" class="m-pct" value="10.00" step="0.01">%</td>
+                              <td><input type="number" class="m-amt" value="19698000"></td>
+                              <td><input type="date" class="m-date" value="2032-01-01"></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="d-flex justify-content-between align-items-center mt-2">
+                        <button type="button" id="btn-add-xirr-row" class="btn-add-milestone">+ Add Stage Milestone</button>
+                        <span class="running-total-label">Total Outflow Allocated: <strong id="lbl-running-pct">100%</strong></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-4 mb-4">
+                    <div class="calculator-card-results h-100 d-flex flex-column justify-content-between">
+                      <div>
+                        <div class="step-badge">2</div>
+                        <h2 class="section-title">Exit & Performance Dashboard</h2>
+                        <div class="exit-inputs-box p-3 mb-3">
+                          <div class="mb-3">
+                            <label class="input-label text-white">Assumed Sale/Exit Value (₹) *</label>
+                            <input type="number" id="xirr-assumed-exit" class="form-control-custom layout-light-input" value="250000000">
+                          </div>
+                          <div class="mb-2">
+                            <label class="input-label text-white">Date of Exit/Sale *</label>
+                            <input type="date" id="xirr-exit-date" class="form-control-custom layout-light-input" value="2032-07-01">
+                          </div>
+                        </div>
+                        <div class="navy-metric-tile mb-3">
+                          <span class="navy-label">Computed Asset XIRR</span>
+                          <div class="navy-value" id="res-computed-xirr">-- %</div>
+                        </div>
+                        <div class="target-matrix-box p-3 mb-2">
+                          <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="input-label font-weight-bold">Desired Target XIRR:</span>
+                            <input type="number" id="xirr-target-input" class="inline-target-input" value="20.0" step="0.1"> <span>%</span>
+                          </div>
+                          <hr style="border-top: 1px dashed rgba(255,255,255,0.2); margin: 10px 0;">
+                          <div class="d-flex justify-content-between mb-1 text-sm">
+                            <span>Required Sale Value:</span>
+                            <strong id="res-req-sale-val" class="text-success-light">₹0</strong>
+                          </div>
+                          <div class="d-flex justify-content-between text-sm">
+                            <span>Required Price / Sq. Ft:</span>
+                            <strong id="res-req-rate-psf" class="text-success-light">₹0 / Sq. Ft</strong>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <button type="button" id="btn-calculate-xirr" class="btn-calculate-action mt-3">Calculate Return Metrics</button>
+                        <div class="yellow-disclaimer-ribbon mt-3">
+                          Illustrative XIRR based on payment schedule timelines. Excludes PLC, registration, and alternative holding transaction costs.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div> -->
+            </div>
+
+            <div class="tab-pane fade" id="npv">
+              <div class="planner-hero" style="margin-bottom: 20px;">
+                <div class="container-fluid planner-container">
+                  <div class="row align-items-center">
+                    <div class="col-lg-12">
+                      <p class="eyebrow">Andlay Estates Advisory</p>
+                      <h1>Real Estate - Net Present Value (NPV) Calculator</h1>
+                      <p class="hero-copy">Evaluate the profitability of your luxury real estate investments by accounting for the time value of money.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>              
+              <div class="container-block mt-5">
+                <div class="row">
+                  <div class="col-lg-7 mb-4">
+                    <div class="calculator-card-input">
+                      <div class="step-badge">1</div>
+                      <h2 class="section-title">Investment & Cash Flow Details</h2>
+                      <div class="row">
+                        <div class="col-md-6 mb-3">
+                          <label class="input-label" for="npv-initial-investment">Initial Investment / Capital Outflow (₹) *</label>
+                          <input type="number" id="npv-initial-investment" class="form-control-custom" placeholder="e.g. 5000000" min="0" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                          <label class="input-label" for="npv-discount-rate">Desired Discount Rate / Hurdle Rate (% p.a.) *</label>
+                          <input type="number" id="npv-discount-rate" class="form-control-custom" placeholder="e.g. 10" step="0.1" min="0" required>
+                        </div>
+                      </div>
+                      <hr class="divider-line">
+                      <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="sub-section-title">Projected Annual Net Cash Inflows</h3>
+                        <button type="button" id="add-cashflow-row" class="btn-add-milestone">+ Add Year Cash Flow</button>
+                      </div>
+                      <div id="cashflow-rows-container">
+                        <div class="row cashflow-row align-items-center mb-3" data-year="1">
+                          <div class="col-4 col-sm-3">
+                            <span class="year-label font-weight-bold">Year 1</span>
+                          </div>
+                          <div class="col-6 col-sm-7">
+                            <input type="number" class="form-control-custom cashflow-input" placeholder="Expected Inflow (₹)" min="0">
+                          </div>
+                          <div class="col-2 col-sm-2 text-right">
+                            <button type="button" class="btn-remove-row" style="display:none;">&times;</button>
+                          </div>
+                        </div>
+                        <div class="row cashflow-row align-items-center mb-3" data-year="2">
+                          <div class="col-4 col-sm-3">
+                            <span class="year-label font-weight-bold">Year 2</span>
+                          </div>
+                          <div class="col-6 col-sm-7">
+                            <input type="number" class="form-control-custom cashflow-input" placeholder="Expected Inflow (₹)" min="0">
+                          </div>
+                          <div class="col-2 col-sm-2 text-right">
+                            <button type="button" class="btn-remove-row">&times;</button>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="mt-4">
+                        <button type="button" id="btn-calculate-npv" class="btn-primary">Calculate NPV</button>
+                      </div>
+                      <!-- btn-calculate-action-->
+                    </div>
+                  </div>
+                  <div class="col-lg-5 mb-4">
+                    <div class="calculator-card-results h-100">
+                      <div class="step-badge">2</div>
+                      <h2 class="section-title">Results Dashboard</h2>
+                      <div id="npv-status-box" class="status-box-neutral mb-4">
+                        <h3 class="status-title" id="npv-status-text">Awaiting Calculation</h3>
+                        <p class="status-desc" id="npv-verdict-text">Enter your asset details to determine if the deployment yields a positive financial value.</p>
+                      </div>
+                      <div class="result-metric-tile mb-3">
+                        <span class="metric-label">Net Present Value (NPV)</span>
+                        <div class="metric-value" id="result-npv-value">₹0</div>
+                        <span class="metric-subtext" id="result-npv-lakhs">(₹0 Lakh)</span>
+                      </div>
+                      <div class="result-breakdown-box">
+                        <div class="d-flex justify-content-between mb-2">
+                          <span>Total Cash Outflow:</span>
+                          <strong id="breakdown-outflow">₹0</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                          <span>Present Value (PV) of Inflows:</span>
+                          <strong id="breakdown-pv-inflows">₹0</strong>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                          <span>Net Valuation Surplus:</span>
+                          <strong id="breakdown-surplus">₹0</strong>
+                        </div>
+                      </div>
+                      <p class="disclaimer-text mt-4">
+                        * Valuation parameters based on end-of-period cash realizations. Discount rates act as opportunity cost frameworks for alternative asset allocations.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="emi">
+              <div class="planner-hero" style="margin-bottom: 20px;">
+                <div class="container-fluid planner-container">
+                  <div class="row align-items-center">
+                    <div class="col-lg-12">
+                      <p class="eyebrow">Andlay Estates Advisory</p>
+                      <h1>EMI Calculator</h1>
+                      <p class="hero-copy">Calculate and compare your EMI for different interest rates.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advisory-card legacy-card">
+                <h2>EMI Calculator</h2>
+                <div class="form-grid">
+                  <div class="field-group">
+                    <label for="loanAmount">Loan Amount (₹)</label>
+                    <input type="number" id="loanAmount" value="0" min="0">
+                  </div>
+                  <div class="field-group">
+                    <label for="interestRate">Interest Rate (% per annum)</label>
+                    <input type="number" id="interestRate" value="0" min="0">
+                  </div>
+                  <div class="field-group">
+                    <label for="loanTenure">Loan Tenure (Years)</label>
+                    <input type="number" id="loanTenure" value="0" min="0">
+                  </div>
+                </div>
+                <button id="calculateEMI" class="primary-button" type="button">Calculate EMI</button>
+                <div class="legacy-results">
+                  <div>
+                    <span>Total Interest</span>
+                    <strong id="int">NIL</strong>
+                  </div>
+                  <div>
+                    <span>Total Payment</span>
+                    <strong id="pr_int">NIL</strong>
+                  </div>
+                  <div>
+                    <span>Monthly EMI</span>
+                    <strong id="emi_amt">NIL</strong>
+                  </div>
+                  <div id="resultEMI" class="legacy-message"></div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p style="font-size: small; margin-top: 20px;"><strong>Disclaimer:</strong> This website is intended for informational purposes only and does not provide financial, tax, or legal advice. The calculations and estimates provided may contain inaccuracies and should not be relied upon for tax filing or financial decision-making. Please consult a qualified financial advisor, chartered accountant, or tax professional before making any financial or tax-related decisions.</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div id="row">
+          <div class="col-lg-12">
+            <div class="footer_con">
+              <!-- <ul><li><a href="#home">Home</a></li></ul> -->
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-lg-6 mt-6">
+            <div class="footer_con">
+              <div class="foot_details">
+                <h5>Links</h5>
+                <ul>
+                  <li>
+                    <a href="index.html">Home</a>
+                  </li>
+                  <li>
+                    <a href="luxury-apartments-in-gurgaon.html">Project</a>
+                  </li>
+                  <li>
+                    <a href="about-us.html">About Us</a>
+                  </li>
+                  <li>
+                    <a href="blog.html">Blogs</a>
+                  </li>
+                  <li>
+                    <a href="news-media.html">News & Media</a>
+                  </li>
+                  <li>
+                    <a href="contact-us.html">Contact Us</a>
+                  </li>
+                  <li>
+                    <a href="privacy_policy.html" target="_blank">Privacy Policy</a>
+                  </li>
+                  <li>
+                    <a href="terms-conditions.html" target="_blank">Terms of Service</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 mt-6">
+            <div class="footer_con">
+              <div class="foot_details">
+                <h5>Contact</h5>
+                <div class="address">
+                  <p>
+                    <img src="assets/images/aepl-logo-white-sm.webp" width="100" class="img-fluid" alt="Andlay Estates" style="width: 25%; height: auto;">
+                  </p>
+                  <p>
+                    <strong>(Authorized Channel Partner)</strong>
+                  </p>
+                  <p style="color: #ccc;">#808, 8th Floor, Tower-C, Nirvana Courtyard, Nirvana Country, Sector-50, Gurugram</p>
+                  <p>
+                    <a href="https://andlayestates.com" title="visit website" style="color: #fff;">www.andlayestates.com</a>
+                  </p>
+                </div>
+                <div class="address mat">
+                  <p>
+                    <a href="https://api.whatsapp.com/send?phone=+919910053944&amp;text=Hello,%20I'm%20interested%20in%20buying%20a%20Property%20in%20Gurugram.%20Get%20in%20touch%20with%20me%20my%20name%20is" title="WhatsApp us" style="color: #fff; font-size: 1rem;">
+                    <span class="icon">
+                    <i class="fa-brands fa-whatsapp-square"></i>
+                    </span> +91 99100 53944 </a>
+                  </p>
+                  <p>
+                    <a href="tel:+91-9958156565" title="Call Now" style="color: #fff; font-size: 1rem;">
+                    <span class="icon call">
+                    <i class="fa-solid fa-square-phone" rel="nofollow"></i>
+                    </span> +91 99581 56565 </a>
+                  </p>
+                  <!-- Social Media Share -->
+                  <p class="social mt-3">
+                    <a href="https://www.facebook.com/vistriacapital/" class="social fab fa-facebook-f" target="_blank"></a>
+                    <a href="https://in.linkedin.com/company/vistriacapital" class="social fab fa-linkedin-in" target="_blank"></a>
+                    <a href="https://www.instagram.com/vistria_capital/" class="social fab fa-instagram" target="_blank"></a>
+                    <a href="https://x.com/VistriaCapital" class="social fab fa-x-twitter" target="_blank"></a>
+                    <a href="https://in.pinterest.com/vistriacapital/" class="social fab fa-pinterest" target="_blank"></a>
+                    <a href="https://www.tumblr.com/blog/luxury-apartments-gurgaon" class="social fab fa-tumblr" target="_blank"></a>
+                    <a href="https://www.youtube.com/channel/UCy9bCRx8G7cDOl9DpBATNGg" class="social fab fa-youtube" target="_blank"></a>
+                  </p>
+                  <!-- Social Media Share -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr style="border-bottom: 1px solid #fff;">
+        <div class="row" style="color:#fff; font-size: .8rem; margin-top: 1.5rem;">
+          <div class="col text-center">
+            <p class="pb_font-12">Disclaimer:</p>
+            <hr style="border-bottom: 1px solid #fff;">
+            <h5 style="text-align: center; font-size: small;"> *This is not official tax or financial website, this website owned by <strong>real estate company - Andlay Estates, <a href="https://andlayestates.com" title="Andlay Estates" style="color: #fff;" target="_blank">www.andlayestates.com</a>
+              </strong>
+              <br />
+              <strong>HAREA No. GGM/189/2017/IR/338/Ext1/2022/39</strong>
+              <br />
+              <strong>License No. 2724/Collector/G/PD/2016</strong>
+            </h5>
+            <hr style="border-bottom: 1px solid #fff;">
+            <p class="pb_font-10">This page (together with the documents referred to on it) tells you the terms of use on which you may make use of our website www.andlayestates.com (our site), whether as a visitor or a registered user. You are requested to read these terms of use carefully before you start to use the site. By using our site, you indicate that you accept these terms of use and that you agree to abide by them. If you do not agree to these terms of use, please refrain from using our site. The Designs, dimensions, facilities, images, specifications, furniture, accessories, paintings, items, electronic goods, additional fittings/fixtures, decorative items, false ceiling including finishing materials and other details shown in the images are only indicative in nature and are only for the purpose of illustrating/indicating a possible layout and do not form part of the standard specifications/amenities/services to be provided in the apartment. </p>
+            <hr style="border-bottom: 1px solid #fff;">
+            <p>
+              <a href="http://andlayestates.com/privacy_policy.html" style="text-decoration: none; color: #fff;">Privacy Policy</a> | Copyright &copy; 2024
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div class="aside_btn">
+      <a style="color: #fff; margin: 0px auto; line-height: 1.5rem; text-decoration: none;" href="https://api.whatsapp.com/send?phone=+919560700707&amp;text=Hi, I'm interested in buying a property in Gurugram.%20Get%20in%20touch%20with%20me%20my%20name%20is" rel="nofollow">
+      <span style="font-size: 2.5rem; float: right; padding: 10px 5px 10px 20px;">
+      <i class="fa-brands fa-whatsapp"></i>
+      </span>Don't want calls ? <br />Use chatbot </a>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!--     <script src="assets/script/jquery.min.js"></script> -->
+    <script src="https://kit.fontawesome.com/d0bd226d41.js" crossorigin="anonymous"></script>
+    <script src="assets/script/bootstrap.min.js"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/script/tools.js"></script>
+  </body>
+</html>

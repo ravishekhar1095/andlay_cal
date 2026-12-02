@@ -1,0 +1,35 @@
+# ==============================================================================
+# Apache VirtualHost Configuration for Andlay Estates Financial Advisory Suite
+# Copy this file to: /etc/apache2/sites-available/andlayestates.conf
+# Enable site:       sudo a2ensite andlayestates.conf
+# Reload Apache:     sudo systemctl reload apache2
+# SSL / HTTPS:       sudo certbot --apache -d yourdomain.com -d www.yourdomain.com
+# ==============================================================================
+
+<VirtualHost *:80>
+    ServerName yourdomain.com
+    ServerAlias www.yourdomain.com
+
+    # Turn on Reverse Proxy
+    ProxyPreserveHost On
+    ProxyRequests Off
+
+    # Important: Allow mass mailing campaigns up to 5 minutes without 504 Timeout
+    ProxyTimeout 300
+    Timeout 300
+
+    # Allow up to 30MB for mass mailing PDF dossier uploads & attachments
+    LimitRequestBody 31457280
+
+    # Forward all traffic to the Node.js production service running on port 3000
+    ProxyPass / http://127.0.0.1:3000/
+    ProxyPassReverse / http://127.0.0.1:3000/
+
+    # Forward real client IP and protocol headers so /api/client-ip records accurately
+    RequestHeader set X-Forwarded-Proto expr=%{REQUEST_SCHEME}
+    RequestHeader set X-Real-IP "%{REMOTE_ADDR}s"
+
+    # Log files
+    ErrorLog ${APACHE_LOG_DIR}/andlay_error.log
+    CustomLog ${APACHE_LOG_DIR}/andlay_access.log combined
+</VirtualHost>

@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "Captured client inquiry and PDF calculation report request",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Full name of the client"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25,
+          "description": "Contact telephone or mobile number"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120,
+          "description": "Email address"
+        },
+        "toolName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Name of the financial calculator used during report generation"
+        },
+        "summaryDetails": {
+          "type": "object",
+          "description": "Key financial figures and summary calculated by the active tool"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "archived"],
+          "description": "Processing status of the advisory lead"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of lead submission"
+        }
+      },
+      "required": ["name", "phone", "email", "toolName", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Persistent collection storing captured client contact information and report download requests"
+    }
+  }
+}

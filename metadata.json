@@ -1,0 +1,6 @@
+{
+  "name": "Andlay Estates Financial Tools",
+  "description": "Comprehensive financial tools including LTCG Tax Planner, Investment Future Value, XIRR Return Calculator, Net Present Value (NPV), and EMI Calculator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
